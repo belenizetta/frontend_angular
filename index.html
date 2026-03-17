@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es" ng-app="todoApp">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Tareas - AngularJS (v1.8)</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Usamos AngularJS 1.8.2, una versión antigua y estable (AngularJS 1.x) -->
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+    <script src="app.js"></script>
+</head>
+<body ng-controller="TodoController">
+
+    <div class="container">
+        <header>
+            <h1>Gestor de Tareas <small>(AngularJS 1.8)</small></h1>
+        </header>
+
+        <section class="add-task">
+            <form ng-submit="addTask()">
+                <input type="text" ng-model="newTaskText" placeholder="Nueva tarea..." required>
+                <button type="submit">Agregar</button>
+            </form>
+        </section>
+
+        <section class="task-list">
+            <div class="filters">
+                <button ng-class="{active: filterStatus === ''}" ng-click="setFilter('')">Todas</button>
+                <button ng-class="{active: filterStatus === false}" ng-click="setFilter(false)">Pendientes</button>
+                <button ng-class="{active: filterStatus === true}" ng-click="setFilter(true)">Completadas</button>
+            </div>
+
+            <ul>
+                <li ng-repeat="task in tasks | filter:{completed: filterStatus}" ng-class="{completed: task.completed}">
+                    <input type="checkbox" ng-model="task.completed">
+                    <span>{{task.text}}</span>
+                    <button class="delete-btn" ng-click="deleteTask($index)">&times;</button>
+                </li>
+            </ul>
+
+            <div class="stats">
+                Quedan {{ (tasks | filter:{completed: false}).length }} tareas pendientes.
+            </div>
+        </section>
+
+        <footer>
+            <button class="clear-btn" ng-click="clearCompleted()">Limpiar completadas</button>
+        </footer>
+    </div>
+
+</body>
+</html>
