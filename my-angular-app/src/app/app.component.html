@@ -1,0 +1,36 @@
+<div class="container">
+  <header>
+    <h1>Gestor de Tareas <small>(Angular v16)</small></h1>
+  </header>
+
+  <section class="add-task">
+    <form (submit)="addTask(); $event.preventDefault()">
+      <input type="text" [(ngModel)]="newTaskText" name="newTask" placeholder="Nueva tarea..." required>
+      <button type="submit">Agregar</button>
+    </form>
+  </section>
+
+  <section class="task-list">
+    <div class="filters">
+      <button [class.active]="filterStatus === ''" (click)="setFilter('')">Todas</button>
+      <button [class.active]="filterStatus === false" (click)="setFilter(false)">Pendientes</button>
+      <button [class.active]="filterStatus === true" (click)="setFilter(true)">Completadas</button>
+    </div>
+
+    <ul>
+      <li *ngFor="let task of filteredTasks; let i = index" [class.completed]="task.completed">
+        <input type="checkbox" [(ngModel)]="task.completed">
+        <span>{{task.text}}</span>
+        <button class="delete-btn" (click)="deleteTask(i)">&times;</button>
+      </li>
+    </ul>
+
+    <div class="stats">
+      Quedan {{ pendingCount }} tareas pendientes.
+    </div>
+  </section>
+
+  <footer>
+    <button class="clear-btn" (click)="clearCompleted()">Limpiar completadas</button>
+  </footer>
+</div>
