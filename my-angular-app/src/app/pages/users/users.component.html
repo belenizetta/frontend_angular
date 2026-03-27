@@ -1,0 +1,12 @@
+<h2>Directorio de Usuarios</h2>
+
+<div *ngIf="loading" class="card">Cargando usuarios...</div>
+
+<div *ngIf="!loading" class="grid">
+  <div *ngFor="let user of users" class="card user-card">
+    <h3>{{ user.name }}</h3>
+    <p><strong>Email:</strong> {{ user.email }}</p>
+    <p><strong>Compañía:</strong> {{ user.company.name }}</p>
+    <button class="btn btn-sm">Ver Perfil</button>
+  </div>
+</div>
