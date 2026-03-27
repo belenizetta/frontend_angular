@@ -1,13 +1,33 @@
-<h2>Últimas Publicaciones</h2>
+import { Component, OnInit } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Observable } from 'rxjs';
 
-<div *ngIf="loading" class="card">Cargando posts...</div>
+@Component({
+  selector: 'app-posts',
+  templateUrl: './posts.component.html',
+  styleUrls: ['./posts.component.css']
+})
+export class PostsComponent implements OnInit {
+  loading: boolean = true;
+  posts: any[] = [];
+  apiUrl = 'https://jsonplaceholder.typicode.com/posts';
 
-<div *ngIf="!loading">
-  <div *ngFor="let post of posts" class="card post-card">
-    <h3>{{ post.title }}</h3>
-    <p>{{ post.body }}</p>
-    <div class="post-footer">
-      <small>Post ID: {{ post.id }}</small>
-    </div>
-  </div>
-</div>
+  constructor(private http: HttpClient) {}
+
+  ngOnInit(): void {
+    this.fetchPosts();
+  }
+
+  fetchPosts(): void {
+    this.http.get(this.apiUrl).subscribe(
+      (response: any[]) => {
+        this.posts = response;
+        this.loading = false;
+      },
+      (error) => {
+        console.error('Error fetching posts:', error);
+        this.loading = false;
+      }
+    );
+  }
+}
