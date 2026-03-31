@@ -1,19 +1,10 @@
-<div class="card">
-  <h1>Bienvenido a Mi App Angular v16</h1>
-  <p>Esta es una aplicación profesional escalable que utiliza APIs externas y mejores prácticas.</p>
-  <div class="actions">
-    <a routerLink="/users" class="btn">Ver Usuarios</a>
-    <a routerLink="/posts" class="btn">Explorar Posts</a>
-  </div>
-</div>
+import { Component } from '@angular/core';
 
-<div class="grid">
-  <div class="card">
-    <h3>Arquitectura Moderna</h3>
-    <p>Uso de servicios inyectables y tipado fuerte con interfaces.</p>
-  </div>
-  <div class="card">
-    <h3>Routing</h3>
-    <p>Navegación fluida entre múltiples pantallas sin recargar el navegador.</p>
-  </div>
-</div>
+@Component({
+  selector: 'app-home',
+  templateUrl: './home.component.html',
+  styleUrls: ['./home.component.css']
+})
+export class HomeComponent {
+  constructor() { }
+}
