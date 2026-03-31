@@ -1,0 +1,15 @@
+/* about.component.css */
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f4f4f4;
+}
+
+h1 {
+  color: #333;
+  margin-top: 20px;
+}
+
+p {
+  color: #666;
+  margin-bottom: 20px;
+}
