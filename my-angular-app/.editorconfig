@@ -1,4 +1,4 @@
-# Editor configuration, see https://editorconfig.org
+// my-angular-app\.editorconfig
 root = true
 
 [*]

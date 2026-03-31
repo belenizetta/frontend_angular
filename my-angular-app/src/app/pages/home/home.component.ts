@@ -6,5 +6,13 @@ import { Component } from '@angular/core';
   styleUrls: ['./home.component.css']
 })
 export class HomeComponent {
+  constructor() {
+    // Initialize any necessary data or services here
+  }
 
+  ngOnInit(): void {
+    // Initialize any necessary data or services here
+  }
+
+  // Add any additional methods or logic here
 }
