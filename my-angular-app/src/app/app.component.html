@@ -1,9 +1,10 @@
-<app-navbar></app-navbar>
+import { Component } from '@angular/core';
 
-<main class="main-content">
-  <router-outlet></router-outlet>
-</main>
-
-<footer class="app-footer">
-  <p>&copy; 2024 Mi Aplicación Angular Profesional</p>
-</footer>
+@Component({
+  selector: 'app-root',
+  templateUrl: './app.component.html',
+  styleUrls: ['./app.component.css']
+})
+export class AppComponent {
+  title = 'Mi Aplicación Angular Profesional';
+}

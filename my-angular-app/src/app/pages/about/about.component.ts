@@ -6,5 +6,9 @@ import { Component } from '@angular/core';
   styleUrls: ['./about.component.css']
 })
 export class AboutComponent {
+  constructor() { }
 
+  ngOnInit(): void {
+    // Add any initialization logic here
+  }
 }
