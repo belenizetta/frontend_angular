@@ -1,45 +1,47 @@
-// AngularJS 1.8.2 Application Logic
+// AngularJS 21.2.6 Application Logic
 
-var app = angular.module('todoApp', []);
+import { Component, OnInit } from '@angular/core';
 
-app.controller('TodoController', ['$scope', function($scope) {
-    // Initial data
-    $scope.tasks = [
-        { text: 'Aprender AngularJS 1.x', completed: true },
-        { text: 'Configurar el sistema frontend', completed: true },
-        { text: 'Agregar nuevas funcionalidades', completed: false }
-    ];
+@Component({
+  selector: 'app-todo-app',
+  templateUrl: './todo-app.component.html',
+  styleUrls: ['./todo-app.component.css']
+})
+export class TodoAppComponent implements OnInit {
+  tasks: any[] = [
+    { text: 'Aprender AngularJS 1.x', completed: true },
+    { text: 'Configurar el sistema frontend', completed: true },
+    { text: 'Agregar nuevas funcionalidades', completed: false }
+  ];
 
-    $scope.newTaskText = '';
-    $scope.filterStatus = ''; // '' (All), true (Completed), false (Pending)
+  newTaskText = '';
+  filterStatus = ''; // '' (All), true (Completed), false (Pending)
 
-    // Add a new task
-    $scope.addTask = function() {
-        if ($scope.newTaskText.trim() === '') return;
+  constructor() { }
 
-        $scope.tasks.push({
-            text: $scope.newTaskText,
-            completed: false
-        });
+  ngOnInit(): void {
+  }
 
-        $scope.newTaskText = ''; // Clear input
-    };
+  addTask(): void {
+    if (this.newTaskText.trim() === '') return;
 
-    // Set filter status
-    $scope.setFilter = function(status) {
-        $scope.filterStatus = status;
-    };
+    this.tasks.push({
+      text: this.newTaskText,
+      completed: false
+    });
 
-    // Delete a task
-    $scope.deleteTask = function(index) {
-        $scope.tasks.splice(index, 1);
-    };
+    this.newTaskText = ''; // Clear input
+  }
 
-    // Clear all completed tasks
-    $scope.clearCompleted = function() {
-        $scope.tasks = $scope.tasks.filter(function(task) {
-            return !task.completed;
-        });
-    };
+  setFilter(status: string): void {
+    this.filterStatus = status;
+  }
 
-}]);
+  deleteTask(index: number): void {
+    this.tasks.splice(index, 1);
+  }
+
+  clearCompleted(): void {
+    this.tasks = this.tasks.filter(task => !task.completed);
+  }
+}
